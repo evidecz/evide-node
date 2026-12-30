@@ -1,0 +1,16 @@
+# Dependency updates. Changes are applied in Evide's repository
+# (sdks/typescript) and mirrored here, so a Dependabot pull request here is
+# a signal to update upstream, not merged here.
+version: 2
+updates:
+    - package-ecosystem: npm
+      directory: /
+      schedule:
+          interval: weekly
+      groups:
+          dev-dependencies:
+              dependency-type: development
+    - package-ecosystem: github-actions
+      directory: /
+      schedule:
+          interval: weekly

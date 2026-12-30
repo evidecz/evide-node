@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+    - name: Questions about the Evide API or your account
+      url: https://evide.cz/kontakt/
+      about: Evide's support answers questions about the API, keys and your organisation.
+    - name: API reference and guides
+      url: https://api.evide.cz/api/v1/docs
+      about: Every endpoint, event and error code.

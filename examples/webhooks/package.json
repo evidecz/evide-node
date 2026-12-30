@@ -1,0 +1,15 @@
+{
+    "name": "evide-example-webhooks",
+    "private": true,
+    "description": "Receive Evide webhooks and verify their signatures (Node http server and a fetch-style handler)",
+    "type": "module",
+    "scripts": {
+        "start": "node --experimental-strip-types src/server.ts"
+    },
+    "engines": {
+        "node": ">=22.6"
+    },
+    "dependencies": {
+        "@evidecz/sdk": "file:../.."
+    }
+}

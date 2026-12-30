@@ -1,0 +1,8 @@
+{
+    "name": "evide-sdk-examples",
+    "private": true,
+    "description": "Runnable examples of @evidecz/sdk; type-checked against the local build",
+    "scripts": {
+        "examples:typecheck": "node scripts/typecheck.mjs"
+    }
+}

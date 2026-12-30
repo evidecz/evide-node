@@ -1,0 +1,89 @@
+{
+    "name": "@evidecz/sdk",
+    "version": "0.2.0",
+    "description": "TypeScript / Node SDK of the Evide API",
+    "license": "MIT",
+    "type": "module",
+    "engines": {
+        "node": ">=20"
+    },
+    "sideEffects": false,
+    "publishConfig": {
+        "access": "public"
+    },
+    "main": "./dist/cjs/index.js",
+    "module": "./dist/esm/index.js",
+    "types": "./dist/esm/index.d.ts",
+    "exports": {
+        ".": {
+            "import": {
+                "types": "./dist/esm/index.d.ts",
+                "default": "./dist/esm/index.js"
+            },
+            "require": {
+                "types": "./dist/cjs/index.d.ts",
+                "default": "./dist/cjs/index.js"
+            }
+        },
+        "./package.json": "./package.json"
+    },
+    "files": [
+        "dist",
+        "README.md",
+        "LICENSE",
+        "CHANGELOG.md",
+        "SECURITY.md"
+    ],
+    "scripts": {
+        "generate": "node scripts/require-monorepo.mjs && openapi-ts && node scripts/generate-resources.mjs",
+        "build": "rm -rf dist && tsc -p tsconfig.build.json && tsc -p tsconfig.cjs.json && node scripts/write-cjs-package.mjs",
+        "typecheck": "tsc -p tsconfig.json",
+        "lint": "prettier --check . && eslint .",
+        "lint:package": "publint --strict && attw --pack . --format ascii",
+        "format": "prettier --write --list-different . && eslint . --fix",
+        "test": "vitest run",
+        "coverage": "vitest run --coverage",
+        "smoke": "node scripts/smoke-pack.mjs",
+        "docs": "typedoc && node scripts/docs-unlink-external.mjs && typedoc --options typedoc.check.json --emit none",
+        "check": "pnpm typecheck && pnpm lint && pnpm coverage && pnpm build && pnpm lint:package && pnpm smoke && pnpm run docs"
+    },
+    "devDependencies": {
+        "@arethetypeswrong/cli": "0.18.6",
+        "@eslint/js": "9.39.2",
+        "@hey-api/openapi-ts": "0.99.0",
+        "@stylistic/eslint-plugin": "5.4.0",
+        "@types/node": "22.20.8",
+        "@vitest/coverage-v8": "4.1.9",
+        "eslint": "9.39.2",
+        "eslint-config-prettier": "10.1.8",
+        "eslint-plugin-import": "2.32.0",
+        "eslint-plugin-simple-import-sort": "12.1.1",
+        "globals": "16.5.0",
+        "prettier": "3.10.3",
+        "publint": "0.3.25",
+        "standardwebhooks": "1.4.2",
+        "typedoc": "0.28.20",
+        "typescript": "5.9.3",
+        "typescript-eslint": "8.77.0",
+        "vitest": "4.1.9"
+    },
+    "packageManager": "pnpm@10.23.0",
+    "homepage": "https://evide.cz/vyvojari/sdk/",
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/evidecz/evide-node.git"
+    },
+    "keywords": [
+        "evide",
+        "invoicing",
+        "fakturace",
+        "eet",
+        "pohoda",
+        "api",
+        "sdk"
+    ],
+    "bugs": {
+        "url": "https://github.com/evidecz/evide-node/issues",
+        "email": "podpora@evide.cz"
+    }
+}

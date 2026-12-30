@@ -1,0 +1,39 @@
+name: Bug report
+description: Something in the SDK does not work as documented
+labels: [bug]
+body:
+    - type: markdown
+      attributes:
+          value: |
+              Thanks for the report. Never paste an API key (ak_…) or a webhook secret (whsec_…).
+              A security vulnerability goes to podpora@evide.cz instead (see SECURITY.md), not here.
+    - type: input
+      id: version
+      attributes:
+          label: SDK version
+          placeholder: '0.2.0'
+      validations:
+          required: true
+    - type: input
+      id: runtime
+      attributes:
+          label: Runtime and version
+          placeholder: 'Node 22.12, CommonJS'
+      validations:
+          required: true
+    - type: textarea
+      id: what
+      attributes:
+          label: What happened, and what you expected
+      validations:
+          required: true
+    - type: textarea
+      id: repro
+      attributes:
+          label: Code to reproduce
+          render: ts
+    - type: input
+      id: request-id
+      attributes:
+          label: Request id
+          description: 'err.requestId (the X-Request-Id of the answer), if a call failed'

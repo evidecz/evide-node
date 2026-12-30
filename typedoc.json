@@ -1,0 +1,26 @@
+{
+    "$schema": "https://typedoc.org/schema.json",
+    "name": "Evide SDK for TypeScript",
+    "entryPoints": ["src/index.ts"],
+    "tsconfig": "tsconfig.build.json",
+    "out": "docs-site",
+    "readme": "README.md",
+    "includeVersion": true,
+    "excludePrivate": true,
+    "excludeInternal": true,
+    "sort": ["kind", "instance-first", "alphabetical-ignoring-documents"],
+    "navigationLinks": {
+        "API reference": "https://api.evide.cz/api/v1/docs",
+        "evide.cz": "https://evide.cz"
+    },
+    "validation": {
+        "notExported": true,
+        "invalidLink": true,
+        "rewrittenLink": true,
+        "notDocumented": false,
+        "unusedMergeModuleWith": true
+    },
+    "treatWarningsAsErrors": true,
+    "sourceLinkTemplate": "https://github.com/evidecz/evide-node/blob/main/src/{path}#L{line}",
+    "disableGit": true
+}

@@ -1,0 +1,15 @@
+{
+    "name": "evide-example-invoicing",
+    "private": true,
+    "description": "Issue an invoice, report its payment, download the PDF, list documents (ESM, TypeScript)",
+    "type": "module",
+    "scripts": {
+        "start": "node --experimental-strip-types src/index.ts"
+    },
+    "engines": {
+        "node": ">=22.6"
+    },
+    "dependencies": {
+        "@evidecz/sdk": "file:../.."
+    }
+}

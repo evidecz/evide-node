@@ -1,0 +1,105 @@
+name: Release
+
+# Publishes @evidecz/sdk to npm and creates the GitHub release
+# (decision 0038 in Evide's repository).
+#
+# - A tag v<version> publishes that version. Evide's repository pushes the
+#   tag (its sdk-typescript-mirror workflow) when a version with its
+#   CHANGELOG entry reaches main there; nobody tags here by hand.
+# - Run by hand ("Run workflow"), it is a dry run unless dry_run is off and
+#   it runs on such a tag.
+#
+# npm trusted publishing: npm trusts this workflow file through GitHub's
+# OIDC token (id-token: write), so no npm token is stored anywhere. The
+# publisher is configured on npmjs.com (@evidecz/sdk → Settings → Trusted
+# publisher: GitHub Actions, evidecz/evide-node, release.yml, environment
+# npm, allowed to npm publish). From this public repository npm adds a
+# provenance statement by itself. Trusted publishing needs Node ≥ 22.14
+# and npm ≥ 11.5.1.
+on:
+    push:
+        tags:
+            - 'v*'
+    workflow_dispatch:
+        inputs:
+            dry_run:
+                description: 'Pack and check only, publish nothing'
+                type: boolean
+                default: true
+
+permissions:
+    contents: read
+
+concurrency:
+    group: release
+    cancel-in-progress: false
+
+jobs:
+    publish:
+        runs-on: ubuntu-latest
+        environment: npm
+        permissions:
+            contents: read
+            id-token: write
+        outputs:
+            published: ${{ steps.publish.outputs.published }}
+        steps:
+            # Pinned by commit: this job can publish.
+            - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+              with:
+                  persist-credentials: false
+            - uses: pnpm/action-setup@fc06bc1257f339d1d5d8b3a19a8cae5388b55320 # v4.4.0
+            - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+              with:
+                  node-version: '24'
+                  registry-url: 'https://registry.npmjs.org'
+            - name: npm new enough for trusted publishing
+              run: npm install --global npm@11.21.3 && npm --version
+            - name: install
+              run: pnpm install --frozen-lockfile
+            - name: version, tag and changelog agree; not published yet
+              env:
+                  REF_TYPE: ${{ github.ref_type }}
+                  REF_NAME: ${{ github.ref_name }}
+              run: node scripts/release-check.mjs
+            - name: typecheck, lint, coverage, build, package checks, smoke, docs
+              run: pnpm check
+            - name: publish
+              id: publish
+              env:
+                  DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && (inputs.dry_run || github.ref_type != 'tag') }}
+              run: |
+                  if [ "$DRY_RUN" = "true" ]; then
+                    npm publish --access public --dry-run
+                    echo "published=false" >> "$GITHUB_OUTPUT"
+                  else
+                    npm publish --access public
+                    echo "published=true" >> "$GITHUB_OUTPUT"
+                  fi
+
+    github-release:
+        needs: publish
+        if: needs.publish.outputs.published == 'true'
+        runs-on: ubuntu-latest
+        permissions:
+            contents: write
+        steps:
+            - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+              with:
+                  persist-credentials: false
+            - name: notes from the CHANGELOG entry
+              env:
+                  TAG: ${{ github.ref_name }}
+              run: |
+                  version="${TAG#v}"
+                  awk -v v="$version" '
+                    $0 ~ "^## " v "([^0-9.]|$)" { on = 1; next }
+                    on && /^## / { exit }
+                    on { print }
+                  ' CHANGELOG.md > notes.md
+                  test -s notes.md || { echo "CHANGELOG.md has no entry for $version"; exit 1; }
+            - name: create the release
+              env:
+                  GH_TOKEN: ${{ github.token }}
+                  TAG: ${{ github.ref_name }}
+              run: gh release create "$TAG" --repo "$GITHUB_REPOSITORY" --title "$TAG" --notes-file notes.md --verify-tag

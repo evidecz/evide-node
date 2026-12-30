@@ -1,0 +1,25 @@
+{
+    "$schema": "https://typedoc.org/schema.json",
+    "extends": ["./typedoc.json"],
+    "externalPattern": ["**/node_modules/**", "**/src/generated/types.gen.ts"],
+    "excludeExternals": true,
+    "validation": {
+        "notExported": false,
+        "invalidLink": true,
+        "rewrittenLink": true,
+        "notDocumented": true,
+        "unusedMergeModuleWith": true
+    },
+    "requiredToBeDocumented": [
+        "Class",
+        "Constructor",
+        "Method",
+        "Function",
+        "Interface",
+        "Property",
+        "Accessor",
+        "TypeAlias",
+        "Variable",
+        "Enum"
+    ]
+}

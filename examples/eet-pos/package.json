@@ -1,0 +1,16 @@
+{
+    "name": "evide-example-eet-pos",
+    "private": true,
+    "description": "A till's EET outbox reporting sales to Evide (CommonJS, Node 22)",
+    "type": "commonjs",
+    "main": "index.js",
+    "scripts": {
+        "start": "node index.js"
+    },
+    "engines": {
+        "node": ">=20"
+    },
+    "dependencies": {
+        "@evidecz/sdk": "file:../.."
+    }
+}

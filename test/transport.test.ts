@@ -177,7 +177,7 @@ describe('requests', () => {
             '/api/v1/eet/sales/by-key/s13%3Areceipt%2F1%20%C5%BE'
         )
         expect(get!.headers.get('authorization')).toBe('Bearer ak_test_1')
-        expect(get!.headers.get('x-office-sdk')).toMatch(/^node\/\d+\.\d+\.\d+/)
+        expect(get!.headers.get('x-evide-sdk')).toMatch(/^node\/\d+\.\d+\.\d+/)
         expect(get!.headers.get('user-agent')).toMatch(
             /^evide-sdk-typescript\//
         )

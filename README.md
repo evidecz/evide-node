@@ -458,7 +458,7 @@ every operation (method, path, pagination, idempotency) for tooling.
 - The API itself is versioned separately (`/api/v1`). New fields, events
   and codes appear without notice and are not breaking; see the
   [versioning guide](https://api.evide.cz/api/v1/docs/guides/en/versioning).
-- The SDK sends its version with every request (`X-Office-SDK`,
+- The SDK sends its version with every request (`X-Evide-SDK`,
   `User-Agent`), so Evide can tell you when a version needs upgrading.
 
 ## Support and security

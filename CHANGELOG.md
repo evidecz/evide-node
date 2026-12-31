@@ -4,6 +4,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); the
 [semantic versioning](https://semver.org) (0.x until the first integrations have run on it;
 the package version equals the runtime constant, checked by a test).
 
+## 0.3.0
+
+- The SDK names itself in the `X-Evide-SDK` request header.
+- A register's `numbering` is `client` or `evide` (Evide numbers the receipts).
+
 ## 0.2.0
 
 The first public release of the official TypeScript / Node.js SDK for the Evide API.

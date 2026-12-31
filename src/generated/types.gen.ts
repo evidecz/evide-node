@@ -350,9 +350,10 @@ export type EetRegister = {
     code: string;
     name?: string;
     /**
-     * Numbering: client (the product sends its receipt number) or office.
+     * Numbering: client (the product sends its receipt number) or evide
+     * (Evide numbers the receipts).
      */
-    numbering: 'client' | 'office' | (string & {});
+    numbering: 'client' | 'evide' | (string & {});
     /**
      * NumbersRepeatDaily: receipt numbers may restart every Prague day (a
      * number is unique per day on the register); otherwise never repeat.
@@ -610,7 +611,7 @@ export type IssueDocument = {
     pricesIncludeVat?: boolean;
     /**
      * SendEmail: false = Evide does not e-mail the document (only brands
-     * whose delivery is office send at all).
+     * whose delivery is evide send at all).
      */
     sendEmail?: boolean;
     supply?: Supply;

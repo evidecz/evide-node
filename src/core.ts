@@ -178,7 +178,7 @@ export class Transport {
         const headers: Record<string, string> = {
             Accept: 'application/json',
             Authorization: `Bearer ${this.#apiKey}`,
-            'X-Office-SDK': `node/${VERSION}`,
+            'X-Evide-SDK': `node/${VERSION}`,
             ...userAgent(),
             ...this.options.defaultHeaders,
             ...options.headers,

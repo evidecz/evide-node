@@ -4,6 +4,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); the
 [semantic versioning](https://semver.org) (0.x until the first integrations have run on it;
 the package version equals the runtime constant, checked by a test).
 
+## Unreleased
+
+- `PushReceivedDocument.pdf` is a `string` (the PDF in base64), as the server has always
+  read it; the type said `number[]`, which the server never accepted.
+
 ## 0.3.0
 
 - The SDK names itself in the `X-Evide-SDK` request header.

@@ -798,9 +798,10 @@ export type PushReceivedDocument = {
      */
     number: string;
     /**
-     * PDF is the document itself (base64 in JSON), at most 10 MB.
+     * PDF is the document itself (base64 in JSON), at most 10 MB (decoded;
+     * 13 981 016 characters of base64).
      */
-    pdf: Array<number>;
+    pdf: string;
     /**
      * PrecedingNumber is the corrected document's number (credit note).
      */
